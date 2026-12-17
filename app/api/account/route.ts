@@ -1,0 +1,11 @@
+import { NextRequest } from 'next/server';
+import { handle, fail, preflight } from '@/lib/handler';
+export const dynamic = 'force-dynamic';
+export const OPTIONS = preflight;
+
+export async function GET(req: NextRequest) {
+  return handle(req, { log: false }, ({ db, session }) => {
+    if (!session) return fail(401, 'Not authenticated');
+    return { status: 200, body: { ok: true, balance: db.balance } };
+  });
+}

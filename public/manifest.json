@@ -1,0 +1,2 @@
+{ "name": "Vault Mobile", "short_name": "Vault", "start_url": "/", "display": "standalone",
+  "background_color": "#FAF6EE", "theme_color": "#2B1D14" }
