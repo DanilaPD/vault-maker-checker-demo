@@ -18,8 +18,8 @@ export default function Home() {
         <a className="btnlink" href="/otp-portal?user=maker" target="_blank">Open External OTP Portal</a>
         <a className="btnlink" href="/logs">Open Transaction and Device Logs</a>
         <h2>Demo credentials</h2>
-        <div className="card"><b>Maker</b><br />maker@vaultdemo.com<br />Maker#123</div>
-        <div className="card"><b>Checker</b><br />checker@vaultdemo.com<br />Checker#123</div>
+        <div className="card"><b>Maker</b><br />maker@vaultdemo.com<br />Vlt-Maker-7391!</div>
+        <div className="card"><b>Checker</b><br />checker@vaultdemo.com<br />Vlt-Checker-5827!</div>
         <p className="muted">The verification code is random each time. Read it in the External OTP Portal.</p>
         <button type="button" className="secondary" onClick={reset}>Reset Demo Data</button>
         {msg && <div className="success">{msg}</div>}
