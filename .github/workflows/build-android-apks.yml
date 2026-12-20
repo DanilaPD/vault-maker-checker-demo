@@ -10,15 +10,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - app: hub
+            app_name: Vault Demo
+            app_id: com.vaultdemo.hub
+            path: ''
           - app: maker
             app_name: Vault Maker
             app_id: com.vaultdemo.maker
+            path: /maker
           - app: checker
             app_name: Vault Checker
             app_id: com.vaultdemo.checker
+            path: /checker
     env:
       SITE: https://vault-maker-checker-demo.vercel.app
-      APP: ${{ matrix.app }}
+      APP_PATH: ${{ matrix.path }}
       APP_NAME: ${{ matrix.app_name }}
       APP_ID: ${{ matrix.app_id }}
     steps:
@@ -39,7 +45,7 @@ jobs:
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           mkdir www
           echo '<html><body>Loading...</body></html>' > www/index.html
-          node -e "require('fs').writeFileSync('capacitor.config.json', JSON.stringify({appId: process.env.APP_ID, appName: process.env.APP_NAME, webDir: 'www', server: {url: process.env.SITE + '/' + process.env.APP, androidScheme: 'https'}}, null, 2))"
+          node -e "require('fs').writeFileSync('capacitor.config.json', JSON.stringify({appId: process.env.APP_ID, appName: process.env.APP_NAME, webDir: 'www', server: {url: process.env.SITE + process.env.APP_PATH + '/', androidScheme: 'https'}}, null, 2))"
           npx cap add android
           npx cap sync android
 
