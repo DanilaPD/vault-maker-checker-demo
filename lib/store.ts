@@ -32,8 +32,8 @@ export function seedDb(): Db {
   const now = new Date().toISOString();
   return {
     users: [
-      { email: MAKER_EMAIL, password: 'Maker#123', name: 'Alex Morgan', phone: '+1 555 010 0100', role: 'MAKER' },
-      { email: CHECKER_EMAIL, password: 'Checker#123', name: 'Jordan Lee', phone: '+1 555 010 0200', role: 'CHECKER' },
+      { email: MAKER_EMAIL, password: 'Vlt-Maker-7391!', name: 'Alex Morgan', phone: '+1 555 010 0100', role: 'MAKER' },
+      { email: CHECKER_EMAIL, password: 'Vlt-Checker-5827!', name: 'Jordan Lee', phone: '+1 555 010 0200', role: 'CHECKER' },
     ],
     balance: 50000,
     transfers: [
